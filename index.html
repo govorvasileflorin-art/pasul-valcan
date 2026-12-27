@@ -15,7 +15,7 @@
 <meta property="og:image" content="poza-01.jpg">
 <meta property="og:locale" content="ro_RO">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TouristDestination","name":"Pasul Vâlcan","description":"Stațiune montană mică în Pasul Vâlcan, lângă Vulcan, județul Hunedoara, la aproximativ 1.621 m altitudine.","geo":{"@type":"GeoCoordinates","latitude":45.36,"longitude":23.28},"address":{"@type":"PostalAddress","addressLocality":"Vulcan","addressRegion":"Hunedoara","addressCountry":"RO"}}
+{"@context":"https://schema.org","@type":"TouristDestination","name":"Pasul Vâlcan","description":"Stațiune montană mică în Pasul Vâlcan, lângă Vulcan, județul Hunedoara, la aproximativ 1.320 m altitudine.","geo":{"@type":"GeoCoordinates","latitude":45.36,"longitude":23.28},"address":{"@type":"PostalAddress","addressLocality":"Vulcan","addressRegion":"Hunedoara","addressCountry":"RO"}}
 </script>
 <style>
 :root{--navy:#16324a;--orange:#e86a2c;--pine:#2e6b4f;--bg:#eef2f5;--card:#fff;--text:#1d2b36;--muted:#5b6b76;--line:#dde5ea}
@@ -85,7 +85,7 @@ nav button.active{color:var(--orange)}
   <img src="poza-01.jpg" alt="Cabana La Cassian în Pasul Vâlcan, cu munții Vâlcan în spate" width="1200" height="800">
   <div class="shade"></div>
   <div class="txt"><div class="inner">
-    <div class="eyebrow">Stațiune montană · Vulcan, Hunedoara · 1.621 m</div>
+    <div class="eyebrow">Stațiune montană · Vulcan, Hunedoara · 1.320 m</div>
     <h1>Pasul Vâlcan</h1>
     <p>Raportul zilei, cazare, hartă și poveștile trecătorii dintre Valea Jiului și Banat.</p>
   </div></div>
@@ -225,13 +225,6 @@ nav button.active{color:var(--orange)}
     <p style="line-height:1.65;margin-top:8px">📸 Ai poze vechi din Pasul Vâlcan? Cabane, tabere, schiuri de lemn din anii '70–'90? Trimite-le pe WhatsApp la 0723 149 273. Istoria locului se scrie și din albumele voastre.</p>
   </div>
   <div class="card">
-    <img class="photo" src="poza-05.jpg" alt="Șemineu aprins la Cabana La Cassian" loading="lazy">
-    <div class="eyebrow" style="color:var(--orange);margin-top:12px">Povești din Pasul Vâlcan · Episodul 6</div>
-    <h2 style="margin-top:4px">Mihai Viteazul, prin Pas, în 1600</h2>
-    <p style="line-height:1.65;margin-top:8px">În toamna anului 1600, după înfrângerea de la Mirăslău, Mihai Viteazul s-a retras din Transilvania spre Țara Românească. Tradiția locului spune că drumul oastei sale a trecut prin munții Vâlcanului, peste trecătoarea pe care azi o numim Pasul Vâlcan — aceeași poartă dintre Valea Jiului și Banat pe care o străbatem și noi, patru secole mai târziu.</p>
-    <p style="line-height:1.65;margin-top:8px">Fiecare trecător lasă ceva în Pas: o urmă, o poveste, un nume. Seria „Povești din Pasul Vâlcan” le adună pe rând — oameni, drumuri și întâmplări ale muntelui nostru.</p>
-  </div>
-  <div class="card">
     <h3>Seria crește</h3>
     <p class="muted">Episodul următor e în pregătire. Ai o poveste veche din Pas, de la bunici sau din familie? Trimite-ne-o pe WhatsApp la 0723 149 273 și o publicăm cu numele tău.</p>
   </div>
@@ -286,7 +279,7 @@ fetch('status.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Erro
 
 var WMO={0:'Senin',1:'Predominant senin',2:'Parțial noros',3:'Noros',45:'Ceață',48:'Ceață cu chiciură',51:'Burniță ușoară',53:'Burniță',55:'Burniță densă',56:'Burniță înghețată',57:'Burniță înghețată',61:'Ploaie ușoară',63:'Ploaie',65:'Ploaie puternică',66:'Ploaie înghețată',67:'Ploaie înghețată',71:'Ninsoare ușoară',73:'Ninsoare',75:'Ninsoare puternică',77:'Grăunțe de zăpadă',80:'Averse ușoare',81:'Averse',82:'Averse puternice',85:'Averse de ninsoare',86:'Averse de ninsoare',95:'Furtună',96:'Furtună cu grindină',99:'Furtună cu grindină'};
 var ZILE=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'];
-var url='https://api.open-meteo.com/v1/forecast?latitude=45.36&longitude=23.28&elevation=1621'
+var url='https://api.open-meteo.com/v1/forecast?latitude=45.36&longitude=23.28&elevation=1320'
  +'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,snow_depth'
  +'&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,sunrise,sunset'
  +'&timezone=Europe%2FBucharest&forecast_days=7';
