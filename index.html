@@ -174,8 +174,12 @@ nav button.active{color:var(--orange)}
     </div>
   </div>
   <div class="card">
-    <h3>Cum ajungi</h3>
-    <p class="muted">Din Vulcan, pe drumul județean DJ664, urci spre Pasul Vâlcan. Iarna, verifică starea drumului în raportul zilei de pe prima pagină și echipează mașina corespunzător.</p>
+    <h3>Cum ajungi iarna</h3>
+    <p class="muted"><b>Drumul DJ664 spre Gorj e închis iarna</b>, între limita județului Gorj și Pasul Vâlcan, în perioada <b>15 noiembrie – 31 martie</b> (Consiliul Județean Hunedoara). Accesul în stațiune se face cu <b>telegondola din Vulcan</b>.</p>
+    <p class="muted"><b>Program telegondolă:</b> luni–vineri 09:00–16:00, plecări din oră în oră; miercuri 09:00–12:00 revizie tehnică, apoi 12:00–16:00; sâmbătă–duminică 09:00–16:00, funcționare permanentă.</p>
+    <p class="muted"><b>Program de sărbători (25 decembrie – 4 ianuarie):</b> zilnic; 25 decembrie și 1 ianuarie 11:00–16:00; 26 decembrie și 2 ianuarie 10:00–16:00; în rest 09:00–16:00.</p>
+    <p class="muted"><b>Tarife (plată cash):</b> călătorie dus sau întors 15 lei; dus-întors 25 lei; abonament 4 călătorii dus-întors 75 lei. Copiii până la 7 ani călătoresc gratuit.</p>
+    <p class="muted">Verifică programul actualizat pe pagina de Facebook „Telegondola Vulcan” înainte să pornești la drum. Vara, ajungi și cu mașina, pe DJ664 din Vulcan.</p>
   </div>
 </section>
 
@@ -252,7 +256,7 @@ document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListene
 var start=(location.hash||'').replace('#','');
 if(['acasa','cazare','harta','servicii','povesti'].indexOf(start)>-1)show(start);
 
-var FALLBACK={"data":"27 decembrie 2026","anunt":"Bine ați venit în Pasul Vâlcan! Momentan nu e zăpadă de schi, dar aerul de munte, liniștea și priveliștea sunt la locul lor. Vă așteptăm la o plimbare și un ceai cald.","partii":{"eticheta":"Pârtii","stare":"Fără zăpadă de schi momentan","nivel":"inchis"},"telegondola":{"eticheta":"Telegondolă","stare":"Neconfirmat azi","nivel":"necunoscut"},"drum":{"eticheta":"Drum DJ664","stare":"Neconfirmat azi","nivel":"necunoscut"}};
+var FALLBACK={"anunt": "Bine ați venit în Pasul Vâlcan! Drumul DJ664 spre Gorj e închis pe timpul iernii (15 noiembrie – 31 martie), accesul se face cu telegondola din Vulcan. Momentan nu e zăpadă de schi, dar aerul de munte, liniștea și priveliștea sunt la locul lor.", "data": "27 decembrie 2026", "drum": {"eticheta": "Drum DJ664", "nivel": "inchis", "stare": "Închis iarna, 15 nov – 31 mar (spre Gorj)"}, "partii": {"eticheta": "Pârtii", "nivel": "inchis", "stare": "Fără zăpadă de schi momentan"}, "telegondola": {"eticheta": "Telegondolă", "nivel": "deschis", "stare": "Azi 09:00–16:00 (program de sărbători)"}};
 function renderStatus(s){
   document.getElementById('status-data').textContent=s.data||'';
   document.getElementById('status-anunt').textContent=s.anunt||'';
