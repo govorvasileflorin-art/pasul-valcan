@@ -108,6 +108,8 @@ nav button.active{color:var(--orange)}
     <h2>Raportul zilei</h2>
     <div class="muted" id="status-data">27 decembrie 2026</div>
     <div class="chips" id="status-chips"></div>
+    <p style="margin-top:12px"><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-pasul-valcan" target="_blank" rel="noopener" style="display:inline-block;background:var(--orange,#e86a2c);color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;text-decoration:none">🎥 Vezi camerele live din Pas</a></p>
+    <p class="muted" style="margin-top:8px;font-size:13px">Pârtia de schi și Après-ski La Cassian, live pe FreeCam.ro</p>
   </div>
   <div class="card anunt">
     <h3>Anunțul zilei</h3>
@@ -475,7 +477,7 @@ nav button.active{color:var(--orange)}
     <h2 style="margin-top:4px">Cum a început stațiunea</h2>
     <p style="line-height:1.65;margin-top:8px">Stațiunea Pasul Vâlcan nu s-a născut dintr-un proiect turistic, ci din nevoia de odihnă a minerilor din Valea Jiului.</p>
     <p style="line-height:1.65;margin-top:8px">În anii '70 au apărut aici primele cabane, folosite mai ales de angajații minelor. Cine lucra toată săptămâna sub pământ urca în weekend la aer curat, deasupra orașului.</p>
-    <p style="line-height:1.65;margin-top:8px">În anii '80, locul a devenit complex de agrement: cabane vechi din lemn, o clădire pentru taberele școlare, teren de sport și pârtie cu teleschi. Confort? Redus — mult timp fără apă, canalizare și electricitate. Dar cu statuia lui Mihai Viteazul vegheind peste cabane.</p>
+    <p style="line-height:1.65;margin-top:8px">În anii '80, locul a devenit complex de agrement: cabane vechi din lemn, o clădire pentru taberele școlare, teren de sport și pârtie cu teleschi. Confort? Redus — mult timp fără apă, canalizare și electricitate. Dar cu statuia lui Mihai Viteazul veghind peste cabane.</p>
     <p style="line-height:1.65;margin-top:8px">Abia în 2011 a venit telegondola, iar drumul dinspre Vulcan a fost modernizat în 2013–2015. De atunci, Pasul devine, pas cu pas, stațiunea pe care o merită.</p>
     <p style="line-height:1.65;margin-top:8px">📸 Ai poze vechi din Pasul Vâlcan? Cabane, tabere, schiuri de lemn din anii '70–'90? Trimite-le pe WhatsApp la 0723 149 273. Istoria locului se scrie și din albumele voastre.</p>
   </div>
@@ -533,7 +535,24 @@ var start=(location.hash||'').replace('#','');
 if(['acasa','cazare','harta','servicii','povesti'].indexOf(start)>-1)show(start);
 
 var FALLBACK={"anunt": "Bine ați venit în Pasul Vâlcan! Drumul DJ664 spre Gorj e închis pe timpul iernii (15 noiembrie – 31 martie), accesul se face cu telegondola din Vulcan. Momentan nu e zăpadă de schi, dar aerul de munte, liniștea și priveliștea sunt la locul lor.", "data": "27 decembrie 2026", "drum": {"eticheta": "Drum DJ664", "nivel": "inchis", "stare": "Închis iarna, 15 nov – 31 mar (spre Gorj)"}, "partii": {"eticheta": "Pârtii", "nivel": "inchis", "stare": "Fără zăpadă de schi momentan"}, "telegondola": {"eticheta": "Telegondolă", "nivel": "deschis", "stare": "Azi 09:00–16:00 (program de sărbători)"}};
-function renderStatus(s){
+
+// Raport automat: data, telegondola și drumul se calculează zilnic; doar zăpada/anunțul vin din status.json
+function autoStatus(s){
+  var now=new Date(), luni=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+  s.data=now.getDate()+' '+luni[now.getMonth()]+' '+now.getFullYear();
+  var md=(now.getMonth()+1)*100+now.getDate(), zi=now.getDay();
+  var sarb=(md>=1225)||(md<=104);
+  var prog;
+  if(sarb){ prog=(md===1225||md===101)?'11:00–16:00':(md===1226||md===102)?'10:00–16:00':'09:00–16:00'; prog+=' (program de sărbători)'; }
+  else if(zi===3){ prog='12:00–16:00 (dimineața revizie tehnică)'; }
+  else if(zi===0||zi===6){ prog='09:00–16:00, funcționare permanentă'; }
+  else{ prog='09:00–16:00, plecări din oră în oră'; }
+  s.telegondola={eticheta:'Telegondolă',nivel:'deschis',stare:'Azi '+prog};
+  var inchis=(md>=1115)||(md<=331);
+  s.drum={eticheta:'Drum DJ664',nivel:inchis?'inchis':'deschis',stare:inchis?'Închis iarna, 15 nov – 31 mar (spre Gorj)':'Deschis spre Vulcan și Gorj'};
+  return s;
+}
+function renderStatus(s){ s=autoStatus(s);
   document.getElementById('status-data').textContent=s.data||'';
   document.getElementById('status-anunt').textContent=s.anunt||'';
   var box=document.getElementById('status-chips');box.innerHTML='';
