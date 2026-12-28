@@ -73,9 +73,21 @@ td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:now
 .place:last-child{border-bottom:none}
 .install{font-size:13px;color:var(--muted);text-align:center;padding:6px 14px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 14px 8px;line-height:1.6}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(min-width:900px){.galerie{grid-template-columns:1fr 1fr 1fr}}
+.galerie figure{margin:0}
+.galerie img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block;cursor:pointer}
+@media(min-width:900px){.galerie img{height:190px}}
+.galerie figcaption{font-size:12px;color:var(--muted);line-height:1.45;margin-top:5px}
+.galerie figcaption b{color:var(--navy)}
+#lightbox{position:fixed;inset:0;background:rgba(10,22,32,.94);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:16px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100%;max-height:82vh;border-radius:12px}
+#lightbox p{color:#e8eff4;font-size:14px;margin-top:12px;text-align:center}
+#lightbox button{position:absolute;top:14px;right:14px;background:#fff;border:none;border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--navy)}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;min-width:0;background:none;border:none;padding:8px 0 7px;font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit}
-nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.active{color:var(--orange)}
 </style>
 <script type="application/ld+json">
@@ -137,6 +149,7 @@ nav button.active{color:var(--orange)}
     <div class="btns">
       <button class="btn alt" data-goto="trasee">Vezi traseele</button>
       <button class="btn alt" data-goto="anunturi">Vezi anunțurile</button>
+      <button class="btn alt" data-goto="galerie">📷 Galerie foto</button>
     </div>
   </div>
   <p class="install">📱 Poți instala aplicația pe ecranul telefonului: meniul browserului → „Adaugă pe ecranul principal”.</p>
@@ -607,6 +620,36 @@ nav button.active{color:var(--orange)}
   </div>
 </section>
 
+<section class="page" id="page-galerie">
+  <div class="card">
+    <h2>Galerie foto</h2>
+    <p class="muted">Pasul Vâlcan în toate anotimpurile, prin obiectivul fotografilor locului. Apasă pe o poză ca s-o vezi mare.</p>
+    <div class="galerie">
+      <figure><img src="poza-galerie-01.jpg" alt="Vară în Pasul Vâlcan, drum printre dealuri verzi și flori" loading="lazy"><figcaption><b>Vară în Pasul Vâlcan</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-03.jpg" alt="Iarnă în Pasul Vâlcan, statuia lui Mihai Viteazul în zăpadă" loading="lazy"><figcaption><b>Iarnă în Pasul Vâlcan</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-02.jpg" alt="Toamnă în Pasul Vâlcan, peisaj de creastă" loading="lazy"><figcaption><b>Toamnă pe creastă</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-09.jpg" alt="Simfonie de culori de toamnă în Pasul Vâlcan" loading="lazy"><figcaption><b>Simfonie de culori, toamna</b><br>Descoperă Pasul Vâlcan</figcaption></figure>
+      <figure><img src="poza-galerie-04.jpg" alt="Pădure de toamnă în Pasul Vâlcan" loading="lazy"><figcaption><b>Pădurea, toamna</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-05.jpg" alt="Stațiunea Pasul Vâlcan văzută de sus, toamna" loading="lazy"><figcaption><b>Stațiunea, toamna</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-08.jpg" alt="Creastă în ceață în Munții Vâlcan" loading="lazy"><figcaption><b>Creastă în ceață</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-06.jpg" alt="Cer înstelat peste Pasul Vâlcan, după Draconide" loading="lazy"><figcaption><b>Stele peste Pas, după Draconide</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-07.jpg" alt="Calea Lactee peste Pasul Vâlcan, noaptea" loading="lazy"><figcaption><b>Calea Lactee peste Pas</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-10.jpg" alt="Apus peste monumentul eroilor din Pasul Vâlcan" loading="lazy"><figcaption><b>Apus peste monumentul eroilor</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-11.jpg" alt="Raze de soare peste valurile munților, văzute din Pasul Vâlcan" loading="lazy"><figcaption><b>Raze peste valurile munților</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-12.jpg" alt="Drum de vară și panoramă spre vale din Pasul Vâlcan" loading="lazy"><figcaption><b>Vară, drum spre vale</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-13.jpg" alt="Drum prin pădure de toamnă în ceață, Pasul Vâlcan" loading="lazy"><figcaption><b>Toamnă în ceață, prin Grădină</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-14.jpg" alt="Pârtie de schi proaspăt pregătită în Pasul Vâlcan" loading="lazy"><figcaption><b>Pârtia, iarna</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-15.jpg" alt="Răsărit peste crestele Munților Vâlcan" loading="lazy"><figcaption><b>Răsărit peste creste</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-16.jpg" alt="Drum prin pădure aurie de toamnă în Pasul Vâlcan" loading="lazy"><figcaption><b>Drumul, toamna</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-17.jpg" alt="Straturi de munți la apus, văzute din Pasul Vâlcan" loading="lazy"><figcaption><b>Valurile munților la apus</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-galerie-18.jpg" alt="Potecă înzăpezită prin pădure în Pasul Vâlcan" loading="lazy"><figcaption><b>Iarnă prin pădure</b><br>Foto: Felix Milica</figcaption></figure>
+      <figure><img src="poza-galerie-19.jpg" alt="Apus auriu peste pășunea din Pasul Vâlcan" loading="lazy"><figcaption><b>Apus auriu peste pășune</b><br>Foto: Sorin Moise</figcaption></figure>
+      <figure><img src="poza-01.jpg" alt="Cabana La Cassian, jumătate vară, jumătate iarnă" loading="lazy"><figcaption><b>Cabana La Cassian, vară și iarnă</b></figcaption></figure>
+    </div>
+    <p class="muted" style="margin-top:12px">Mulțumim fotografilor Felix Milica și Sorin Moise pentru poze. Ai fotografii din Pas și vrei să apară aici, cu numele tău? Scrie-ne pe WhatsApp la 0723 149 273.</p>
+  </div>
+</section>
+
 <section style="padding:0 16px">
   <div class="card">
     <h2 style="margin-top:4px">Întrebări frecvente despre Pasul Vâlcan</h2>
@@ -631,6 +674,8 @@ nav button.active{color:var(--orange)}
 </footer>
 </main>
 
+
+<div id="lightbox" role="dialog" aria-label="Fotografie mărită"><button id="lightbox-close" aria-label="Închide">✕</button><img id="lightbox-img" alt=""><p id="lightbox-cap"></p></div>
 <nav id="nav">
   <button class="active" data-page="acasa"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Acasă</button>
   <button data-page="cazare"><svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18"/><path d="M5 10V6h14v4"/></svg>Cazare</button>
@@ -638,6 +683,7 @@ nav button.active{color:var(--orange)}
   <button data-page="servicii"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Servicii</button>
   <button data-page="trasee"><svg viewBox="0 0 24 24"><path d="M4 20L9 8l4 6 3-4 4 10z"/><circle cx="17" cy="5" r="2"/></svg>Trasee</button>
   <button data-page="anunturi"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5L4 10z"/><path d="M16 8a4 4 0 010 8"/></svg>Anunțuri</button>
+  <button data-page="galerie"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>Galerie</button>
   <button data-page="povesti"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h14"/></svg>Povești</button>
 </nav>
 
@@ -654,7 +700,19 @@ function show(page){
 nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.page);});
 document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListener('click',function(){show(el.dataset.goto);});});
 var start=(location.hash||'').replace('#','');
-if(['acasa','cazare','harta','servicii','trasee','anunturi','povesti'].indexOf(start)>-1)show(start);
+if(['acasa','cazare','harta','servicii','trasee','anunturi','galerie','povesti'].indexOf(start)>-1)show(start);
+
+
+var lb=document.getElementById('lightbox'),lbi=document.getElementById('lightbox-img'),lbc=document.getElementById('lightbox-cap');
+document.querySelectorAll('.galerie img').forEach(function(im){im.addEventListener('click',function(){
+  lbi.src=im.src;lbi.alt=im.alt;
+  var fig=im.closest('figure');lbc.textContent=fig?fig.querySelector('figcaption').innerText.replace(/\n/g,' · '):'';
+  lb.classList.add('open');
+});});
+function closeLb(){lb.classList.remove('open');lbi.src='';}
+document.getElementById('lightbox-close').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
 
 var FALLBACK={"anunt": "Bine ați venit în Pasul Vâlcan! Drumul DJ664 spre Gorj e închis pe timpul iernii (15 noiembrie – 31 martie), accesul se face cu telegondola din Vulcan. Momentan nu e zăpadă de schi, dar aerul de munte, liniștea și priveliștea sunt la locul lor.", "data": "27 decembrie 2026", "drum": {"eticheta": "Drum DJ664", "nivel": "inchis", "stare": "Închis iarna, 15 nov – 31 mar (spre Gorj)"}, "partii": {"eticheta": "Pârtii", "nivel": "inchis", "stare": "Fără zăpadă de schi momentan"}, "telegondola": {"eticheta": "Telegondolă", "nivel": "deschis", "stare": "Azi 09:00–16:00 (program de sărbători)"}};
 
